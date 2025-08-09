@@ -1,0 +1,133 @@
+/* Stili per la barra di ricerca e la lente */
+
+/* Contenitore principale della search bar e dei risultati */
+.search-container {
+    position: relative;
+    width: 100%;
+    max-width: 550px; /* Controlla la larghezza massima della barra di ricerca */
+    min-width: 250px; /* Larghezza minima per la responsività */
+    background-color: white; /* Sfondo bianco */
+    border: 1px solid #6a0dad; /* Bordo viola */
+    border-radius: 25px; /* Arrotondamento della barra di ricerca */
+    padding: 8px 20px; /* Padding interno */
+    box-sizing: border-box; /* Include padding e border nella larghezza totale */
+}
+
+/* Stili per l'input della barra di ricerca */
+#searchBar {
+    width: 100%; /* Prende il 100% della larghezza del .search-container */
+    padding: 0; /* Rimuovi padding qui, già gestito dal .search-container */
+    padding-right: 40px; /* Spazio per l'icona a destra */
+    border: none; /* Nessun bordo aggiuntivo sull'input */
+    background: transparent; /* Sfondo trasparente per usare il colore del .search-container */
+    color: grey; /* Colore del testo digitato */
+    font-size: 1.1em; /* Dimensione del font */
+    outline: none; /* Rimuove l'outline predefinito in stato normale */
+    box-shadow: none; /* Rimuovi box-shadow qui, lo gestiremo sul focus se necessario */
+    box-sizing: border-box; /* Include padding e border nella larghezza totale */
+}
+
+#searchBar:focus {
+    border-color: transparent; /* Nessun bordo visibile al focus */
+    box-shadow: 0 0 0 2px rgba(106, 13, 173, 0.4); /* Anello viola al focus */
+    outline: none; /* Rimuovi il contorno del browser quando il campo è selezionato */
+}
+
+/* Stili per il placeholder */
+#searchBar::placeholder {
+    color: #777; /* Colore del placeholder */
+    opacity: 0.8;
+}
+
+/* Stili per l'icona della lente di ingrandimento */
+.search-icon {
+    position: absolute;
+    right: 15px; /* Distanza dal bordo destro dell'input */
+    top: 50%; /* Centra verticalmente */
+    transform: translateY(-50%); /* Regolazione precisa per il centro verticale */
+    color: #6a0dad; /* Colore viola per l'icona */
+    font-size: 1.3em; /* Dimensione dell'icona */
+    cursor: pointer;
+    pointer-events: none; /* Permette ai click di passare all'input sottostante */
+    z-index: 2; /* Assicurati che sia sopra l'input */
+}
+
+/* Stili per la casella dei risultati */
+#results {
+    position: absolute;
+    top: calc(100% + 5px); /* Posiziona sotto la search bar con un piccolo margine */
+    left: 0;
+    width: 100%; /* Prende la larghezza del .search-container */
+    max-height: 400px; /* Limita l'altezza e aggiungi scroll */
+    overflow-y: auto;
+    background-color: white; /* Sfondo bianco per i risultati */
+    border: 1px solid #ddd;
+    border-radius: 30px; /* QUESTO ARROTONDA IL RIQUADRO DEI RISULTATI */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 1000; /* Assicurati che sia sopra altri contenuti */
+    display: none; /* Inizialmente nascosto, JS lo mostrerà */
+    padding: 10px;
+    box-sizing: border-box; /* Include padding e border nella larghezza totale */
+}
+#results.show {
+    display: block; /* Mostra quando il JS aggiunge la classe show */
+}
+
+/* Stili per ogni singolo risultato */
+.search-result {
+    display: flex;
+    align-items: center;
+    padding: 8px 10px;
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.2s ease;
+    /* Optional: se vuoi un leggero arrotondamento sui singoli risultati */
+    /* border-radius: 8px; */
+}
+
+.search-result:last-child {
+    border-bottom: none;
+    /* Optional: se vuoi arrotondare specificamente gli angoli inferiori dell'ultimo risultato */
+    /* border-bottom-left-radius: 18px; */
+    /* border-bottom-right-radius: 18px; */
+}
+
+.search-result:hover {
+    background-color: #f0f0f0;
+}
+
+.search-result a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #333;
+    width: 100%;
+    gap: 10px;
+}
+
+.search-result img {
+    width: 50px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 4px;
+    flex-shrink: 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.search-result h3 {
+    margin: 0;
+    font-size: 1em;
+    font-weight: normal;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Stili per i messaggi di "Nessun risultato" o "Errore" */
+.search-result.no-results,
+.search-result.error-message {
+    text-align: center;
+    padding: 15px;
+    color: #666;
+    font-style: italic;
+    border-bottom: none;
+}

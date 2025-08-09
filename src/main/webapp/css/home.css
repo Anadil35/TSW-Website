@@ -1,0 +1,330 @@
+/* --- STILI GLOBALI E RESET --- */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden; /* Evita scroll orizzontale */
+    background-color: #fff;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.page-wrapper {
+    width: 100%;
+    max-width: 1920px; /* Limita la larghezza massima della pagina */
+}
+
+/* --- CONTENITORE PRINCIPALE DELLA PAGINA (per il contenuto sotto l'header) --- */
+.main-page-content {
+    width: 100%;
+    padding: 0 20px;
+    margin-top: 30px;
+    box-sizing: border-box; /* Include padding nella larghezza totale */
+}
+
+/* --- BREADCRUMB --- */
+.breadcrumb-container {
+    background-color: white;
+    padding: 10px 0;
+    margin-bottom: 20px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #333;
+}
+
+.breadcrumb-item {
+    text-decoration: none;
+    color: #337ab7;
+    margin-right: 5px;
+}
+.breadcrumb-item:hover {
+    text-decoration: underline;
+}
+.breadcrumb-item[href="index.jsp"] {
+    color: black;
+    font-weight: bold;
+    text-decoration: none;
+    transition: transform 0.2s ease-in-out;
+    display: inline-block;
+}
+.breadcrumb-item[href="index.jsp"]:hover,
+.breadcrumb-item[href="index.jsp"]:active {
+    color: black;
+    text-decoration: none;
+    transform: scale(1.05);
+}
+.breadcrumb-item.active {
+    color: #666;
+    font-weight: normal;
+    cursor: default;
+    margin-right: 0;
+}
+.breadcrumb-separator {
+    color: #999;
+    margin: 0 5px;
+}
+
+
+/* --- BANNER (es. Banner offerte speciali) --- */
+.banner {
+    background-color: #fff;
+    text-align: center;
+    padding: 20px;
+    margin-top: 20px;
+    position: relative;
+}
+.banner .top-section {
+    background-color: red;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    display: inline-block;
+    font-weight: bold;
+}
+.banner .dots {
+    margin: 10px 0;
+}
+.banner .dots span {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background-color: #000;
+    border-radius: 50%;
+    margin: 0 5px;
+}
+.banner .bottom-section {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    font-size: 24px;
+    font-weight: bold;
+    background-color: #fff;
+    margin-bottom: 20px;
+}
+.banner .bottom-section .line {
+    width: 50%;
+    height: 2px;
+    background-color: #000;
+    margin-left: 10px;
+}
+
+/* --- CATALOGO (sezione dei prodotti/giochi) --- */
+.catalogo-sezione {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 20px;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.catalogo-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 50px;
+    flex: 1;
+    min-width: 300px;
+}
+
+.catalogo-item {
+    flex: 1 1 200px;
+    max-width: 250px;
+    text-align: center;
+}
+.catalogo-item img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease-in-out;
+    cursor: pointer;
+}
+.catalogo-item img:hover {
+    transform: scale(1.05); /* Effetto zoom per gli item del catalogo */
+}
+
+/* --- TRUSTPILOT --- */
+.trustpilot {
+    text-align: right;
+    flex-shrink: 0;
+    min-width: 250px;
+    width: 30%;
+    max-width: 400px;
+}
+.trustpilot img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* --- STILI SPECIFICI PER LA PAGINA DEL PRODOTTO (es. Marvel Spider-Man 2) --- */
+.product-details {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    padding: 20px;
+}
+.product-left-column {
+    flex-shrink: 0;
+}
+.product-right-column {
+    flex-grow: 1;
+    min-width: 0;
+}
+.title-and-rating-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.product-details h1 {
+    margin-top: 0;
+    margin-bottom: 0;
+    font-size: 2em;
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    padding-right: 15px;
+}
+.product-details p {
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+.product-details .rating {
+    margin-top: 10px;
+}
+.rating-stars {
+    font-size: 24px;
+    color: #ccc;
+    flex-shrink: 0;
+    margin-left: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+    line-height: 1;
+}
+.rating-stars i {
+    cursor: pointer;
+    margin-right: 2px;
+    transition: color 0.2s ease-in-out;
+}
+.rating-stars i.fa-solid {
+    color: purple;
+}
+.product-divider {
+    border-bottom: 2px solid black;
+    margin: 20px 0;
+    width: 100%;
+}
+.product-description-container {
+    padding: 15px;
+    border: 1px solid #ddd;
+    background-color: #f9f9f9;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+    box-sizing: border-box;
+    border-radius: 10px;
+}
+.back-to-home-link {
+    display: block;
+    margin-bottom: 15px;
+    width: fit-content;
+}
+.back-to-home-link img {
+    width: 40px;
+    height: auto;
+    vertical-align: middle;
+}
+
+/* --- NUOVI STILI PER PREZZO E BOTTONI AGGIUNGI AL CARRELLO E WISHLIST --- */
+.price-and-actions-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+.price-image {
+    max-width: 150px;
+    width: 100%;
+    height: auto;
+    transition: transform 0.3s ease-in-out;
+}
+.price-image:hover {
+    transform: scale(1.1);
+}
+.product-actions-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+.add-to-cart-btn,
+.add-to-wishlist-btn {
+    padding: 8px 15px;
+    font-size: 0.85em;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: 5px;
+    background-color: #6a0dad;
+    color: white;
+    border: none;
+    transition: background-color 0.3s ease;
+}
+.add-to-cart-btn:hover,
+.add-to-wishlist-btn:hover {
+    background-color: #5a0c9a;
+}
+
+
+/* --- MEDIA QUERIES per il resto della pagina --- */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .trustpilot {
+        text-align: center;
+        width: 100%;
+        margin-top: 30px;
+        max-width: none;
+    }
+    .catalogo-gallery {
+        justify-content: flex-start;
+        gap: 40px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .banner .bottom-section {
+        font-size: 20px;
+    }
+    .catalogo-sezione {
+        flex-direction: column;
+        align-items: center;
+        padding: 0 10px;
+    }
+    .catalogo-gallery {
+        justify-content: center;
+        gap: 30px;
+    }
+    .catalogo-item img {
+        max-width: 150px;
+    }
+}
+
+/* Extra small */
+@media (max-width: 480px) {
+    .banner .bottom-section {
+        font-size: 18px;
+    }
+    .catalogo-item img {
+        max-width: 120px;
+    }
+}

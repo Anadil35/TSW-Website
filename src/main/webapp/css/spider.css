@@ -1,0 +1,229 @@
+/* --- STILI SPECIFICI PER LA PAGINA DEL PRODOTTO (Marvel Spider-Man 2) --- */
+
+.product-details {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    padding: 20px;
+}
+
+.product-left-column {
+    flex-shrink: 0;
+}
+
+.product-right-column {
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.title-and-rating-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.product-details h1 {
+    margin-top: 0;
+    margin-bottom: 0;
+    font-size: 2em;
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    padding-right: 15px;
+}
+
+.product-details p {
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.product-details .rating {
+    margin-top: 10px;
+}
+
+.rating-stars {
+    font-size: 24px;
+    color: #ccc;
+    flex-shrink: 0;
+    margin-left: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+    line-height: 1;
+}
+
+.rating-stars i {
+    cursor: pointer;
+    margin-right: 2px;
+    transition: color 0.2s ease-in-out;
+}
+
+.rating-stars i.fa-solid {
+    color: purple;
+}
+
+.product-divider {
+    border-bottom: 2px solid black;
+    margin: 20px 0;
+    width: 100%;
+}
+
+.product-description-container {
+    padding: 15px;
+    border: 1px solid #ddd;
+    background-color: #f9f9f9;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+    box-sizing: border-box;
+    border-radius: 10px;
+}
+
+.back-to-home-link {
+    display: block;
+    margin-bottom: 15px;
+    width: fit-content;
+}
+.back-to-home-link img {
+    width: 40px;
+    height: auto;
+    vertical-align: middle;
+}
+
+/* --- NUOVI STILI PER PREZZO E BOTTONI AGGIUNGI AL CARRELLO E WISHLIST --- */
+/* Questi stili centrano l'immagine del prezzo, la riducono e posizionano i pulsanti centrati sotto di essa */
+.price-and-actions-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;   /* centra tutto orizzontalmente */
+    gap: 15px;             /* spazio tra prezzo e bottoni */
+}
+
+.price-image {
+    max-width: 150px;      /* riduce la dimensione dell'immagine prezzo */
+    width: 100%;
+    height: auto;
+    /* Aggiunto per l'effetto zoom/dezoom */
+    transition: transform 0.3s ease-in-out; /* Transizione fluida */
+}
+
+.price-image:hover {
+    transform: scale(1.1); /* Ingrandisce l'immagine del 10% al passaggio del mouse */
+}
+
+.product-actions-container {
+    display: flex;
+    justify-content: center; /* Centra i bottoni all'interno del loro contenitore */
+    gap: 20px;             /* spazio tra i due bottoni */
+}
+
+/* Stili per i pulsanti (assumendo che abbiano una classe 'button' o 'btn') */
+/* Se non hai classi specifiche per i pulsanti, dovrai adattare i selettori */
+.add-to-cart-btn, /* Esempio: classe per il bottone "Aggiungi al carrello" */
+.add-to-wishlist-btn { /* Esempio: classe per il bottone "Aggiungi alla wishlist" */
+    padding: 8px 15px; /* Riduci il padding per farli sembrare più piccoli */
+    font-size: 0.85em; /* Riduci la dimensione del font */
+    /* Aggiungi qui altri stili che vuoi per i tuoi pulsanti (es. border, background, color) */
+    text-align: center; /* Assicura il testo centrato nel bottone */
+    text-decoration: none; /* Rimuove la sottolineatura se sono link */
+    cursor: pointer; /* Indica che sono cliccabili */
+    border-radius: 5px; /* Angoli arrotondati */
+    /* Esempio di colori, da adattare al tuo design */
+    background-color: #6a0dad; /* Viola */
+    color: white;
+    border: none;
+    transition: background-color 0.3s ease; /* Transizione per l'hover */
+}
+
+.add-to-cart-btn:hover,
+.add-to-wishlist-btn:hover {
+    background-color: #5a0c9a; /* Viola più scuro all'hover */
+}
+
+
+/* --- MEDIA QUERIES RESPONSIVE --- */
+
+@media (max-width: 1024px) {
+    .product-details {
+        flex-direction: column;
+        gap: 30px;
+        padding: 15px;
+    }
+    .product-left-column {
+        width: 100%;
+        text-align: center;
+    }
+    .product-left-column img {
+        width: 70%;
+        max-width: 350px;
+    }
+    .product-details h1 {
+        font-size: 1.8em;
+        padding-right: 10px;
+    }
+    .rating-stars {
+        font-size: 22px;
+    }
+    .product-description-container {
+        padding: 12px;
+    }
+    .back-to-home-link img {
+        width: 35px;
+    }
+}
+
+@media (max-width: 768px) {
+    .product-details {
+        padding: 10px 12px;
+        gap: 20px;
+    }
+    .product-left-column img {
+        width: 80%;
+        max-width: 300px;
+    }
+    .product-details h1 {
+        font-size: 1.6em;
+        padding-right: 8px;
+    }
+    .rating-stars {
+        font-size: 20px;
+    }
+    .product-description-container {
+        padding: 10px;
+    }
+    .back-to-home-link img {
+        width: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-details {
+        flex-direction: column;
+        gap: 15px;
+        padding: 10px;
+    }
+    .product-left-column {
+        width: 100%;
+        text-align: center;
+    }
+    .product-left-column img {
+        width: 80%;
+        max-width: 300px;
+    }
+    .product-details h1 {
+        font-size: 1.5em;
+        padding-right: 10px;
+    }
+    .rating-stars {
+        font-size: 18px;
+    }
+    .product-description-container {
+        padding: 8px;
+    }
+    .back-to-home-link {
+        margin-bottom: 10px;
+    }
+    .back-to-home-link img {
+        width: 25px;
+    }
+}

@@ -1,0 +1,271 @@
+/* --- Stili di Base del Footer --- */
+
+.site-footer-kinguin {
+    background-color: #1a1a1a; /* Sfondo scuro del footer */
+    color: #f0f0f0; /* Colore del testo chiaro */
+    font-family: 'Arial', sans-serif;
+    padding: 50px 20px; /* Padding superiore/inferiore e laterale */
+    box-sizing: border-box; /* Include padding e bordo nella dimensione totale */
+    margin-top: auto; /* Spinge il footer in fondo alla pagina (richiede body con flexbox) */
+    width: 100%; /* Assicura che occupi l'intera larghezza disponibile */
+}
+
+.footer-middle-kinguin-simplified {
+    display: flex; /* Abilita Flexbox per un layout flessibile */
+    flex-wrap: wrap; /* Permette agli elementi di andare a capo su schermi più piccoli */
+    justify-content: space-between; /* Distribuisce gli elementi con spazio tra loro */
+    align-items: flex-start; /* Allinea gli elementi all'inizio (alto) dell'asse trasversale */
+    max-width: 1200px; /* Larghezza massima del contenuto centrale del footer */
+    margin: 0 auto; /* Centra il contenuto del footer nella pagina */
+    padding-bottom: 40px; /* Padding inferiore per separare dal bottom-bar */
+    gap: 30px; /* Spazio uniforme tra le colonne principali del footer */
+}
+
+.footer-logo-kinguin {
+    flex-shrink: 0; /* Impedisce al logo di restringersi */
+    width: 200px; /* Larghezza fissa per il logo su desktop */
+    align-self: flex-start; /* Allinea il logo all'inizio (alto) della sua riga */
+    margin-right: 50px; /* Mantenuto il margine destro per desktop, se preferisci */
+}
+
+.footer-logo-kinguin img {
+    max-width: 100%; /* L'immagine si adatta al suo contenitore */
+    height: auto; /* Mantiene le proporzioni */
+    display: block;
+}
+
+.footer-links-kinguin {
+    display: flex; /* Abilita Flexbox per le sezioni di link */
+    flex-wrap: wrap; /* Permette alle sezioni di link di andare a capo */
+    flex: 3; /* Permette a questa sezione di occupare più spazio disponibile */
+    justify-content: space-around; /* Distribuisce le sezioni di link uniformemente */
+    gap: 20px; /* Spazio tra le singole sezioni di link del footer */
+    min-width: 500px; /* Assicura che non si restringa troppo prima di andare a capo su desktop */
+}
+
+.footer-section-kinguin {
+    flex: 1 1 180px; /* Permette di crescere (1), restringersi (1), con una base di 180px */
+}
+
+.footer-section-kinguin h4 {
+    color: #b6b640; /* Colore del titolo della sezione */
+    font-size: 1.1em;
+    margin-bottom: 15px;
+    text-transform: uppercase; /* Testo in maiuscolo */
+}
+
+.footer-section-kinguin ul {
+    list-style: none; /* Rimuove i pallini della lista */
+    padding: 0;
+    margin: 0;
+}
+
+.footer-section-kinguin ul li {
+    margin-bottom: 8px; /* Spazio tra gli elementi della lista */
+    font-size: 0.9em;
+    color: #ccc;
+    display: flex; /* Abilita Flexbox per allineare icona e testo */
+    align-items: center; /* Centra icona e testo verticalmente */
+}
+
+.footer-section-kinguin ul li i {
+    margin-right: 8px; /* Spazio a destra dell'icona */
+    color: #b6b640; /* Colore delle icone */
+}
+
+.footer-section-kinguin ul li a {
+    color: #ccc; /* Colore del link */
+    text-decoration: none; /* Rimuove la sottolineatura */
+    transition: color 0.3s ease; /* Transizione fluida al passaggio del mouse */
+}
+
+.footer-section-kinguin ul li a:hover {
+    color: #b6b640; /* Cambia colore al passaggio del mouse */
+}
+
+.footer-right-kinguin {
+    flex: 1; /* Permette di occupare lo spazio disponibile */
+    min-width: 180px; /* Larghezza minima su desktop */
+    display: flex; /* Abilita Flexbox */
+    flex-direction: column; /* Impila gli elementi verticalmente */
+    align-items: flex-end; /* Allinea il contenuto a destra */
+    gap: 20px; /* Spazio tra elementi verticali (es. legale e altro) */
+}
+
+.footer-legal-kinguin {
+    text-align: right; /* Testo allineato a destra */
+    width: 100%; /* Occupa l'intera larghezza nel suo contenitore flex */
+}
+
+.footer-legal-kinguin h4 {
+    color: #b6b640;
+    font-size: 1.1em;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.footer-legal-kinguin ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-legal-kinguin ul li {
+    margin-bottom: 8px;
+    font-size: 0.9em;
+    color: #ccc;
+    display: flex;
+    justify-content: flex-end; /* Allinea gli elementi della lista a destra */
+    align-items: center;
+}
+
+.footer-legal-kinguin ul li a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-legal-kinguin ul li a:hover {
+    color: #b6b640;
+}
+
+.footer-bottom-kinguin {
+    text-align: center; /* Centra il testo del copyright */
+    padding-top: 20px;
+    border-top: 1px solid #333; /* Linea di separazione superiore */
+    font-size: 0.8em;
+    color: #999;
+    max-width: 1200px; /* Larghezza massima del contenuto del bottom-bar */
+    margin: 0 auto; /* Centra il testo del copyright */
+}
+
+.footer-bottom-kinguin p {
+    margin-bottom: 5px;
+}
+
+.footer-bottom-kinguin .small-text {
+    font-size: 0.75em;
+    color: #777;
+}
+
+@media (max-width: 1024px) {
+    .footer-middle-kinguin-simplified {
+        flex-direction: column; /* Impila le colonne verticalmente */
+        align-items: center; /* Centra orizzontalmente */
+        gap: 0; /* Resetta il gap per lo stacking verticale */
+        padding-bottom: 20px; /* Aggiusta il padding inferiore */
+    }
+
+    .footer-logo-kinguin {
+        margin-right: 0; /* Rimuovi il margine destro per centrare meglio */
+        margin-bottom: 30px; /* Spazio sotto il logo */
+        align-self: center; /* Centra il logo */
+        width: 180px; /* Leggermente più piccolo su tablet */
+    }
+
+    .footer-links-kinguin {
+        width: 95%; /* Occupa quasi tutta la larghezza per distribuire meglio */
+        justify-content: space-around; /* Distribuisce le sezioni */
+        margin-bottom: 30px;
+        gap: 25px 15px; /* Gap verticale e orizzontale aumentato per chiarezza */
+    }
+
+    .footer-section-kinguin {
+        width: 48%; /* Due colonne per riga, con un po' di spazio */
+        text-align: center; /* Centra il testo all'interno di ogni sezione */
+        margin-bottom: 20px; /* Spazio tra le righe */
+        min-width: unset; /* Rimuove la restrizione di larghezza minima */
+    }
+
+    .footer-section-kinguin ul li {
+        justify-content: center; /* Centra gli elementi della lista */
+    }
+
+    .footer-right-kinguin {
+        width: 95%; /* Occupa quasi tutta la larghezza */
+        align-items: center; /* Centra gli elementi su tablet */
+        gap: 20px; /* Reintroduce il gap per lo spazio verticale */
+    }
+
+    .footer-legal-kinguin {
+        text-align: center; /* Centra il testo legale */
+        margin-bottom: 0; /* Reset per evitare doppi margini con il gap del padre */
+    }
+
+    .footer-legal-kinguin ul li {
+        justify-content: center; /* Centra gli elementi della lista legale */
+    }
+}
+
+/* --- Media Query per Schermi Mobile (Max-width 768px) --- */
+@media (max-width: 768px) {
+    .site-footer-kinguin {
+        padding: 30px 15px; /* Aggiusta il padding per mobile */
+    }
+
+    .footer-middle-kinguin-simplified {
+        padding-bottom: 20px;
+    }
+
+    .footer-logo-kinguin {
+        width: 160px; /* Ulteriore riduzione del logo */
+        margin-bottom: 25px;
+    }
+
+    .footer-links-kinguin {
+        flex-direction: column; /* Impila le sezioni di link verticalmente */
+        align-items: center; /* Centra le sezioni di link */
+        width: 100%; /* Prendi tutta la larghezza disponibile */
+        gap: 0; /* Reset gap, gestito dai margini delle sezioni */
+    }
+
+    .footer-section-kinguin {
+        width: 90%; /* Rende ogni sezione più larga su mobile */
+        margin-bottom: 25px; /* Aumenta lo spazio tra le sezioni */
+        text-align: center;
+    }
+
+    .footer-section-kinguin ul li {
+        justify-content: center; /* Centra gli elementi della lista */
+    }
+
+    .footer-right-kinguin {
+        flex-direction: column; /* Mantieni impilato */
+        align-items: center; /* Centra gli elementi */
+        width: 90%; /* Aumenta la larghezza */
+        gap: 15px; /* Aggiusta il gap */
+    }
+
+    .footer-legal-kinguin {
+        margin-bottom: 0; /* Assicurati che non ci siano margini extra */
+    }
+}
+
+/* --- Media Query per Schermi Molto Piccoli (Max-width 480px) --- */
+@media (max-width: 480px) {
+    .site-footer-kinguin {
+        padding: 25px 10px; /* Padding ridotto per schermi molto piccoli */
+    }
+
+    .footer-logo-kinguin {
+        width: 140px; /* Logo ancora più piccolo */
+        margin-bottom: 20px;
+    }
+
+    .footer-section-kinguin h4 {
+        font-size: 1em; /* Titoli leggermente più piccoli */
+        margin-bottom: 10px;
+    }
+
+    .footer-section-kinguin ul li,
+    .footer-section-kinguin ul li a,
+    .footer-legal-kinguin h4,
+    .footer-legal-kinguin ul li {
+        font-size: 0.8em; /* Testo più piccolo per adattarsi meglio */
+    }
+
+    .footer-bottom-kinguin p,
+    .footer-bottom-kinguin .small-text {
+        font-size: 0.65em; /* Testo del copyright ancora più piccolo */
+    }
+}

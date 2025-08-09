@@ -1,0 +1,139 @@
+body {
+    background-color: #121212;
+    margin: 0;
+    padding: 0;
+}
+
+.terms-content {
+    font-family: 'Arial', sans-serif;
+    color: #f0f0f0;
+    line-height: 1.6;
+    padding-bottom: 0;
+}
+
+.terms-content .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.terms-content h1,
+.terms-content h2,
+.terms-content h3 {
+    color: #b6b640;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.terms-intro h1,
+.general-rules h2,
+.more-info h2,
+.contact-terms h2 {
+    color: #b6b640;
+}
+
+
+.terms-content h1 {
+    font-size: 2.8em;
+    margin-bottom: 20px;
+}
+
+.terms-content h2 {
+    font-size: 2.2em;
+    padding-top: 40px;
+    text-align: left;
+}
+
+.terms-content h3 {
+    font-size: 1.5em;
+    margin-top: 15px;
+    text-align: left;
+}
+
+.terms-content p {
+    font-size: 1.1em;
+    margin-bottom: 1em;
+    text-align: justify;
+}
+
+.terms-content ul {
+    list-style: disc;
+    margin-left: 20px;
+    margin-bottom: 1em;
+    padding-left: 0;
+}
+
+.terms-content ul li {
+    margin-bottom: 0.5em;
+    font-size: 1.05em;
+}
+
+.terms-content a {
+    color: #b6b640;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.terms-content a:hover {
+    color: #e0e060;
+    text-decoration: underline;
+}
+
+
+.section-dark {
+    background-color: #1a1a1a;
+    padding: 60px 0;
+}
+
+.section-light {
+    background-color: #2a2a2a;
+    padding: 60px 0;
+}
+
+@media (max-width: 992px) {
+    .terms-content h1 {
+        font-size: 2.4em;
+    }
+    .terms-content h2 {
+        font-size: 1.8em;
+    }
+    .terms-content h3 {
+        font-size: 1.3em;
+    }
+}
+
+@media (max-width: 768px) {
+    .terms-content h1 {
+        font-size: 2em;
+    }
+    .terms-content h2 {
+        font-size: 1.6em;
+    }
+    .terms-content h3 {
+        font-size: 1.2em;
+    }
+    .terms-content p, .terms-content ul li {
+        font-size: 1em;
+    }
+    .section-dark, .section-light {
+        padding: 40px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .terms-content h1 {
+        font-size: 1.6em;
+    }
+    .terms-content h2 {
+        font-size: 1.4em;
+    }
+    .terms-content h3 {
+        font-size: 1.1em;
+    }
+    .terms-content p, .terms-content ul li {
+        font-size: 0.95em;
+    }
+    .terms-content .container {
+        padding: 0 15px;
+    }
+}

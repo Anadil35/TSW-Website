@@ -1,0 +1,344 @@
+/* --- HEADER BAR (barra superiore viola con contatti) --- */
+.header-bar {
+    background-color: #6a0dad; /* Il tuo viola originale */
+    padding: 8px 20px;
+    display: flex;
+    justify-content: space-between; /* Mantiene gli elementi agli estremi */
+    align-items: center;
+    flex-wrap: wrap; /* Permette il wrap su schermi piccoli */
+    gap: 15px; /* Spazio tra gli elementi */
+    font-size: 0.9em; /* Dimensione font */
+    color: #fefefe; /* Testo bianco */
+    width: 100%;
+}
+
+.header-bar .left-content {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    /* Non è più necessario flex: 1 1 auto; qui, justify-content gestisce tutto */
+}
+
+.header-bar .spedizione-pagamenti { /* Assumo che fosse right-content, ma da HTML è spedizione-pagamenti */
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    /* Non è più necessario flex: 1 1 auto; qui, justify-content gestisce tutto */
+}
+
+.header-bar .left-content span,
+.header-bar .spedizione-pagamenti span {
+    margin: 0 5px; /* Margine per i separatori | */
+    color: #fefefe;
+}
+
+/* Icone nella header (telefono, email, whatsapp, furgoncino, carta) */
+.header-bar .header-icon {
+    height: 16px;
+    width: auto;
+    vertical-align: middle;
+    margin-right: 5px;
+}
+
+
+/* --- NAVIGATION BAR (barra nera con logo, search, piattaforme, icone utente) --- */
+.nav-bar {
+    background-color: #1a1a1a; /* Il tuo sfondo scuro originale (o nero) */
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Sposta il logo a sinistra, resto a destra */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    box-sizing: border-box; /* Importante per padding */
+}
+
+/* Stili per il link del logo nella nav-bar */
+.nav-bar > a {
+    display: block;
+    text-decoration: none;
+    line-height: 0;
+    flex-shrink: 0; /* Impedisce al logo di restringersi */
+    margin-right: 40px; /* Spazio a destra del logo */
+}
+
+/* Stili per l'immagine del logo (<img>) all'interno del link */
+.nav-bar > a .logo {
+    width: 300px; /* Larghezza del logo Game & Fun */
+    max-width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.2s ease-in-out;
+    cursor: pointer;
+    object-fit: contain;
+}
+/* Effetto zoom/dezoom per l'immagine del logo al passaggio del mouse/attivazione */
+.nav-bar > a .logo:hover,
+.nav-bar > a .logo:active {
+    transform: scale(1.05);
+}
+
+
+/* --- CONTENUTO PRINCIPALE DELLA NAV (contiene search, piattaforme e icone utente) --- */
+.main-nav-content {
+    display: flex;
+    flex-direction: column; /* Barra di ricerca sopra il gruppo piattaforme/icone */
+    align-items: center; /* Centra orizzontalmente gli elementi interni */
+    flex-grow: 1; /* Permette al main-nav-content di occupare lo spazio disponibile */
+    margin-left: 30px; /* Spazio dal logo (puoi toglierlo se non serve) */
+    gap: 15px; /* Spazio verticale tra search bar e il gruppo sotto */
+    position: relative; /* Per posizionamento assoluto di elementi interni */
+    max-width: 100%;
+}
+
+/* Contenitore della barra di ricerca e dei loghi delle piattaforme (wrapper per il layout) */
+.search-and-platforms-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 600px; /* Importante per allinearsi con la search bar in search.css */
+    gap: 10px; /* Spazio verticale tra search bar e platform-and-user-icons */
+    flex-grow: 1; /* Permette di espandersi */
+}
+
+
+/* --- CONTENITORE: Affianca i loghi delle piattaforme e le icone utente --- */
+.platform-and-user-icons {
+    display: flex; /* Mette .platform-links e .user-icons-container affiancati */
+    align-items: center; /* Allinea verticalmente al centro */
+    gap: 30px; /* Spazio tra il blocco Piattaforme e il blocco Icone Utente */
+    width: 100%; /* Occupare tutta la larghezza disponibile nel suo contenitore */
+    justify-content: center; /* Centra orizzontalmente i due blocchi */
+    /* Se vuoi che siano allineati a sinistra, cambia a justify-content: flex-start; */
+}
+
+/* --- Animazione per i loghi delle piattaforme (Nintendo, PS5, Xbox, Preorder, Digital Key) --- */
+/* Definisce l'animazione di zoom */
+@keyframes zoomInOut {
+    0% {
+        transform: scale(1); /* Inizia con la dimensione normale */
+    }
+    50% {
+        transform: scale(1.08); /* Ingrandisce del 8% (puoi regolare questo valore) */
+    }
+    100% {
+        transform: scale(1); /* Torna alla dimensione normale */
+    }
+}
+
+/* Stili per i loghi delle piattaforme (Nintendo, PS5, Xbox, Preorder, Digital Key) */
+.platform-links {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+.platform-links img {
+    height: 50px; /* Altezza dei loghi delle piattaforme (il tuo valore desiderato) */
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.2s ease; /* Mantieni la transizione per l'hover manuale */
+
+    /* Aggiungi queste linee per l'animazione automatica */
+    animation: zoomInOut 3s infinite alternate ease-in-out; /* Nome, durata, ripetizione, direzione, tipo di accelerazione */
+}
+
+/* Se vuoi che l'hover disabiliti l'animazione o la modifichi */
+.platform-links img:hover {
+    transform: scale(1.1); /* L'effetto hover che avevi già */
+    animation-play-state: paused; /* Mette in pausa l'animazione automatica quando ci passi sopra */
+    /* Oppure puoi rimuovere l'animation-play-state se vuoi che continui ad animare anche all'hover */
+}
+
+
+/* --- Sezione Icone Utente (Wishlist, Carrello, Profilo, Logout) --- */
+.user-icons-container {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Spazio tra le icone utente */
+}
+
+/* REGOLA SPECIFICA per le immagini delle icone UTENTE (wishlist, carrello, login/logout) */
+.wishlist-logo-button img,
+.cart-logo-button img,
+.user-logo-button img,
+.user-profile-link .user-logo /* L'avatar quando loggato */
+{
+    width: 35px; /* Larghezza uniforme per tutte queste icone */
+    height: 35px; /* Altezza uniforme per tutte queste icone */
+    object-fit: contain;
+    vertical-align: middle;
+    flex-shrink: 0;
+    transition: transform 0.3s ease-in-out; /* Transizione unica per hover */
+}
+
+/* L'avatar quando l'utente è loggato: lo facciamo tondo */
+.user-profile-link .user-logo {
+    border-radius: 50%;
+}
+
+/* Stili per i pulsanti/link che contengono le icone utente (generico) */
+.user-logo-button,
+.cart-logo-button,
+.wishlist-logo-button {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit; /* Eredita il colore del testo */
+    cursor: pointer;
+}
+
+/* Effetto hover generale per tutte le icone utente */
+.wishlist-logo-button:hover img,
+.cart-logo-button:hover img,
+.user-logo-button:hover img,
+.user-profile-link:hover .user-logo
+{
+    transform: scale(1.15); /* Leggero ingrandimento all'hover */
+}
+
+
+/* Stili per il link del profilo utente (quando loggato) */
+.user-profile-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #fefefe; /* Colore testo nome utente */
+    font-weight: bold;
+    font-size: 1.1em;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+.user-profile-link:hover {
+    color: #6a0dad; /* Colore al hover */
+    transform: scale(1.05);
+}
+/* Stili per il testo del nome utente */
+.user-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100px;
+}
+
+/* Stili per il link di logout (la freccia a destra) */
+.logout-link {
+    margin-left: 5px;
+    color: #fefefe;
+    font-size: 1.4em;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+.logout-link:hover {
+    color: #cc0000; /* Colore rosso al hover */
+    transform: scale(1.2);
+}
+
+/* Stili per le icone di Font Awesome (lente di ingrandimento, logout) */
+.fas {
+    color: #fefefe;
+    transition: color 0.2s ease;
+}
+.fas:hover {
+    color: #6a0dad; /* Colore viola al hover */
+}
+
+
+/* --- MEDIA QUERIES per header.css --- */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .nav-bar {
+        flex-direction: column;
+        align-items: center;
+        padding-left: 0;
+        padding-right: 0;
+    }
+    .nav-bar > a { /* Logo */
+        margin-bottom: 15px;
+        margin-right: 0;
+    }
+    .nav-bar > a .logo {
+        width: 250px;
+    }
+    .main-nav-content {
+        flex-direction: column;
+        width: 100%;
+        align-items: center;
+        margin: 0;
+    }
+    .search-and-platforms-container {
+        width: 100%;
+        max-width: 90%; /* Per dare respiro sui tablet */
+        margin-right: 0;
+    }
+    .platform-and-user-icons {
+        flex-direction: column; /* Piattaforme sopra icone utente */
+        gap: 15px;
+    }
+    .user-icons-container {
+        margin-top: 0; /* Già gestito dal gap del parent */
+        margin-left: 0;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .header-bar {
+        flex-direction: column;
+        align-items: center;
+        padding: 10px 15px;
+        font-size: 13px;
+        gap: 8px;
+    }
+    .header-bar .left-content,
+    .header-bar .spedizione-pagamenti {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+    }
+    .header-bar .header-icon {
+        height: 14px;
+        margin-right: 3px;
+    }
+    .nav-bar > a .logo {
+        width: 250px;
+        margin-bottom: 15px;
+    }
+    .platform-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+}
+
+/* Extra small */
+@media (max-width: 480px) {
+    .header-bar {
+        font-size: 11px;
+        padding: 8px 5px;
+        gap: 5px;
+    }
+    .header-bar .left-content,
+    .header-bar .spedizione-pagamenti {
+        gap: 5px;
+    }
+    .header-bar .header-icon {
+        height: 12px;
+    }
+    .nav-bar > a .logo {
+        width: 200px;
+    }
+    .platform-links {
+        gap: 10px;
+    }
+    .platform-links img {
+        height: 40px; /* Ridurre i loghi piattaforme su schermi molto piccoli */
+    }
+}

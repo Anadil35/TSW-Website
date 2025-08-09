@@ -1,0 +1,222 @@
+/* Reset base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #121212;
+    font-family: 'Arial', sans-serif;
+    color: #f0f0f0;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Contenitore principale */
+.chi-siamo-content {
+    padding-bottom: 0;
+}
+
+/* Contenitori interni */
+.chi-siamo-content .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Titoli */
+.chi-siamo-content h1,
+.chi-siamo-content h2,
+.chi-siamo-content h3 {
+    color: #b6b640;
+    text-align: center;
+}
+
+.chi-siamo-content h1 {
+    font-size: 2.8em;
+    padding-bottom: 20px;
+}
+
+.chi-siamo-content h2 {
+    font-size: 2.2em;
+    padding: 40px 0 20px 0;
+}
+
+.chi-siamo-content h3 {
+    font-size: 1.5em;
+    padding-top: 15px;
+    padding-bottom: 10px;
+}
+
+/* Paragrafi */
+.chi-siamo-content p {
+    font-size: 1.1em;
+    margin-bottom: 1em;
+}
+
+/* Hero Section */
+.hero-section {
+    background-color: #1a1a1a;
+    padding: 100px 20px;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-text {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.hero-text h1 {
+    color: #b6b640;
+    font-size: 3.2em;
+    text-shadow: none;
+    padding-bottom: 20px;
+}
+
+.hero-text p {
+    font-size: 1.4em;
+    max-width: 800px;
+    margin: 0 auto;
+    text-shadow: none;
+    color: #f0f0f0;
+}
+
+.hero-icon {
+    color: #b6b640;
+    font-size: 1.1em;
+    margin-right: 15px;
+    vertical-align: middle;
+}
+
+/* Sezioni scure e chiare */
+.section-dark,
+.section-light {
+    padding: 0 0 50px 0;
+    overflow: hidden;
+}
+
+.section-dark {
+    background-color: #1a1a1a;
+}
+
+.section-light {
+    background-color: #2a2a2a;
+}
+
+/* Intro */
+.about-us-intro .intro-text-only {
+    text-align: justify;
+    padding: 20px 0;
+}
+
+/* Griglia valori */
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+/* Singolo valore */
+.value-item {
+    background-color: #1a1a1a;
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.value-item:hover {
+    transform: translateY(-5px);
+    background-color: #222222;
+}
+
+.value-item i {
+    font-size: 3.5em;
+    color: #b6b640;
+    margin-bottom: 15px;
+}
+
+.value-item h3 {
+    color: #f0f0f0;
+    padding-bottom: 10px;
+}
+
+.value-item p {
+    font-size: 1em;
+    color: #ccc;
+}
+
+/* Media queries */
+@media (max-width: 992px) {
+    .hero-text h1 {
+        font-size: 2.8em;
+    }
+
+    .hero-text p {
+        font-size: 1.2em;
+    }
+
+    .values-grid {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 80px 15px;
+    }
+
+    .hero-text h1 {
+        font-size: 2.2em;
+    }
+
+    .hero-text p {
+        font-size: 1em;
+    }
+
+    .chi-siamo-content h2 {
+        font-size: 1.8em;
+    }
+
+    .chi-siamo-content h3 {
+        font-size: 1.3em;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .value-item i {
+        font-size: 3em;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-section {
+        padding: 60px 10px;
+    }
+
+    .hero-text h1 {
+        font-size: 1.8em;
+    }
+
+    .hero-text p {
+        font-size: 0.9em;
+    }
+
+    .chi-siamo-content h2 {
+        font-size: 1.5em;
+    }
+
+    .chi-siamo-content p {
+        font-size: 0.95em;
+    }
+}

@@ -1,0 +1,785 @@
+/* --- STILI SPECIFICI PER LA PAGINA DEL CARRELLO --- */
+
+/* --- MODIFICHE PER SFONDO NERO CONTINUO E FOOTER STICKY --- */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #000;
+    color: #fff;
+    overflow-x: hidden; /* Evita lo scroll orizzontale non desiderato */
+    box-sizing: border-box; /* Assicura che padding e border siano inclusi nella larghezza/altezza */
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Assicura che il body occupi almeno l'altezza della viewport */
+}
+
+/* Override per gli header-bar e nav-bar se hanno uno sfondo bianco */
+.header-bar, .nav-bar {
+    background-color: #000;
+    color: #fff;
+}
+.header-bar .header-icon {
+    filter: invert(1); /* Mantiene le icone bianche su sfondo nero */
+}
+
+/* --- NUOVI STILI PER HEADER-MAIN-NAV (logo sx, progress bar centro) --- */
+.header-main-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color: #000;
+    border-bottom: 1px solid #333;
+    position: relative;
+    z-index: 1000;
+    flex-wrap: wrap; /* Permette il wrap su schermi piccoli */
+}
+
+/* Regolazioni per la nav-bar (che ora contiene solo il logo) */
+.nav-bar {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 0;
+    background-color: transparent;
+    flex-shrink: 0; /* Impedisce al logo di restringersi */
+}
+
+/* Assicurati che il link del logo si comporti bene nel nuovo layout */
+.nav-bar > a {
+    display: inline-block;
+    text-decoration: none;
+    line-height: 0;
+    margin-right: 0;
+    flex-shrink: 0;
+}
+
+/* Stili per il contenitore del riquadro della barra di progresso */
+.payment-progress-bar-container {
+    background-color: #0a0a0a;
+    border-radius: 10px;
+    padding: 15px 20px;
+    flex-grow: 1; /* Permette al container di espandersi */
+    max-width: 600px; /* Limite per non essere troppo largo */
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box; /* Include padding nel width */
+}
+
+/* Stili per la barra di progresso del pagamento (all'interno del suo contenitore) */
+.payment-progress-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    color: #888;
+    font-size: 1.1em;
+    font-weight: bold;
+    background-color: transparent;
+    border-radius: 0;
+    flex-wrap: nowrap; /* Di default non va a capo */
+}
+
+/* Spacer per bilanciare la disposizione (simula lo spazio occupato dal logo a sinistra) */
+.nav-bar-spacer {
+    width: 170px;
+    min-width: 170px;
+    flex-shrink: 0; /* Impedisce allo spacer di restringersi */
+}
+
+/* Stili per i singoli step della progress bar */
+.payment-progress-bar .step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    white-space: nowrap; /* Evita che il testo del passo vada a capo */
+}
+
+.payment-progress-bar .step .number {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #333;
+    color: #fff;
+    font-size: 0.9em;
+    flex-shrink: 0; /* Impedisce al numero di rimpicciolirsi */
+}
+
+.payment-progress-bar .step.active {
+    color: #fff;
+}
+
+.payment-progress-bar .step.active .number {
+    background-color: #4B0082;
+}
+
+.payment-progress-bar .line {
+    width: 80px;
+    height: 2px;
+    background-color: #333;
+    flex-shrink: 0; /* Impedisce alla linea di restringersi troppo */
+}
+
+.payment-progress-bar .step .icon {
+    font-size: 1.2em;
+    color: #4B0082;
+}
+
+/* Modifica per il lucchetto (o icona dello step attivo) */
+.payment-progress-bar .step.active .icon {
+    color: #5cb85c;
+}
+
+.payment-progress-bar .step .small-text {
+    font-size: 0.7em;
+    display: block;
+    font-weight: normal;
+    color: #555;
+}
+/* --- FINE NUOVI STILI PER HEADER-MAIN-NAV --- */
+
+
+/* --- LAYOUT PRINCIPALE PAGINA CARRELLO --- */
+.cart-page-container {
+    flex-grow: 1;
+    display: flex;
+    gap: 60px; /* Spazio tra le due sezioni */
+    padding: 30px; /* Aumentato il padding per desktop */
+    width: 90vw;
+    max-width: 1800px;
+    margin: 30px auto; /* Centra il container */
+    box-sizing: border-box; /* Include padding nel width */
+}
+
+.cart-items-section {
+    flex: 4; /* Occupano più spazio */
+    width: 100%; /* Si adatta al flex-basis */
+    background-color: #1a1a1a;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    box-sizing: border-box;
+}
+
+.cart-summary-section {
+    flex: 2; /* Occupa meno spazio */
+    width: 100%; /* Si adatta al flex-basis */
+    background-color: #1a1a1a;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    box-sizing: border-box;
+}
+
+.cart-items-section h2, .cart-summary-section h2 {
+    color: #fff;
+    margin-bottom: 25px;
+    font-size: 2em;
+    text-align: left;
+}
+
+/* Stili per singolo articolo nel carrello */
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid #333;
+    flex-wrap: nowrap; /* Evita il wrap di default su desktop */
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.item-image {
+    width: 120px;
+    height: auto;
+    border-radius: 5px;
+    flex-shrink: 0; /* Non si restringe */
+    object-fit: cover;
+}
+
+.item-details {
+    flex-grow: 1;
+}
+
+.item-details h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.2em;
+    color: #fff;
+}
+
+.item-details .item-platform {
+    color: #888;
+    font-size: 0.9em;
+    margin-bottom: 10px;
+}
+
+.remove-item-btn {
+    background: none;
+    border: none;
+    color: #888;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: color 0.3s ease;
+}
+
+.remove-item-btn:hover {
+    color: #fff;
+}
+
+.item-price-quantity {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.item-price {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #fff;
+}
+
+.quantity-control {
+    position: relative;
+    display: inline-block;
+    color: #fff;
+}
+
+.quantity-select {
+    background-color: #333;
+    color: #fff;
+    border: 1px solid #555;
+    border-radius: 5px;
+    padding: 5px 25px 5px 10px;
+    font-size: 0.9em;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+    outline: none;
+}
+
+.quantity-control .fas.fa-chevron-down {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+/* Stili per la sezione riepilogo */
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    font-size: 1.1em;
+    color: #ccc;
+}
+
+.summary-row.discount-row {
+    color: #5cb85c;
+}
+
+.summary-row.total-row {
+    font-size: 1.4em;
+    font-weight: bold;
+    color: #fff;
+}
+
+.summary-divider {
+    border-top: 1px solid #333;
+    margin: 15px 0;
+}
+
+.proceed-to-payment-btn {
+    width: 100%;
+    padding: 15px 20px;
+    background-color: #4B0082;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.2em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 20px;
+}
+
+.proceed-to-payment-btn:hover {
+    background-color: #5a0c9a;
+}
+
+.continue-shopping-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #888;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.continue-shopping-link:hover {
+    color: #fff;
+}
+
+/* --- FOOTER --- */
+.site-footer {
+    background-color: #1a1a1a;
+    color: #ccc;
+    padding: 20px 0;
+    margin-top: auto; /* Mantiene il footer in fondo */
+    font-size: 0.9em;
+    border-top: 1px solid #333;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 95%; /* Leggermente più stretto per i bordi */
+    max-width: 1800px; /* Limita la larghezza massima */
+    margin: 0 auto;
+    padding: 0;
+    flex-wrap: wrap; /* Permette il wrap su schermi piccoli */
+}
+
+.footer-left .footer-rating {
+    font-weight: bold;
+}
+
+.footer-left .stars {
+    color: #FFD700;
+    font-size: 1.2em;
+}
+
+.footer-center {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.footer-center p {
+    margin: 0;
+    color: #888;
+}
+
+.footer-center img {
+    height: 25px;
+    width: auto;
+}
+
+.footer-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.footer-right span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #888;
+}
+
+.footer-right .fas {
+    color: #888;
+}
+
+/* --- MEDIA QUERIES RESPONSIVE (per carrello.css) --- */
+
+/* Desktop intermedi (max-width: 1400px, 1200px) */
+@media (max-width: 1400px) {
+    .cart-page-container {
+        gap: 40px;
+        padding: 25px;
+    }
+    .cart-items-section, .cart-summary-section {
+        padding: 25px;
+    }
+    .header-main-nav {
+        padding: 18px;
+    }
+    .payment-progress-bar-container {
+        padding: 12px 18px;
+    }
+    .payment-progress-bar {
+        font-size: 1.05em;
+    }
+    .payment-progress-bar .line {
+        width: 60px; /* Linea più corta */
+    }
+    .nav-bar-spacer {
+        width: 150px;
+        min-width: 150px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .cart-page-container {
+        gap: 30px;
+        padding: 20px;
+        width: 92vw;
+    }
+    .cart-items-section, .cart-summary-section {
+        padding: 20px;
+    }
+    .header-main-nav {
+        padding: 15px;
+    }
+    .payment-progress-bar-container {
+        padding: 10px 15px;
+    }
+    .payment-progress-bar {
+        font-size: 1em;
+    }
+    .payment-progress-bar .line {
+        width: 50px;
+    }
+    .nav-bar-spacer {
+        width: 130px;
+        min-width: 130px;
+    }
+}
+
+
+/* Tablet orizzontale / Desktop piccolo (max-width: 1024px) */
+@media (max-width: 1024px) {
+    .header-main-nav {
+        flex-direction: column; /* Impila logo e progress bar */
+        align-items: center;
+        padding: 15px;
+    }
+    .nav-bar {
+        margin-bottom: 15px; /* Spazio sotto il logo */
+        justify-content: center; /* Centra il logo */
+        width: 100%; /* Occupa tutta la larghezza per il centering */
+    }
+    .nav-bar-spacer {
+        display: none; /* Nasconde lo spacer quando si passa a colonna */
+    }
+    .payment-progress-bar-container {
+        padding: 10px 15px;
+        width: 100%; /* La progress bar occupa tutta la larghezza */
+        max-width: 600px; /* Mantiene un max-width per non essere troppo larga */
+        margin: 0; /* Rimuovi auto margin per permettere al width 100% di funzionare */
+    }
+    .payment-progress-bar {
+        font-size: 0.95em;
+        gap: 8px;
+        width: 100%; /* Assicurati che gli step si distribuiscano */
+    }
+    .payment-progress-bar .line {
+        width: 40px; /* Accorcia le linee */
+    }
+    .payment-progress-bar .step .number {
+        width: 28px;
+        height: 28px;
+        font-size: 0.85em;
+    }
+    .payment-progress-bar .step .small-text {
+        font-size: 0.65em;
+    }
+
+    .cart-page-container {
+        flex-direction: column; /* Impila le sezioni del carrello */
+        gap: 30px;
+        padding: 20px;
+        width: 95vw;
+        max-width: 700px; /* Limita la larghezza per leggibilità */
+        margin: 20px auto; /* Centra il container */
+    }
+    .cart-items-section, .cart-summary-section {
+        padding: 25px;
+        width: 100%; /* Occupano tutta la larghezza del container parent */
+        max-width: 650px; /* Limita la larghezza per leggibilità */
+        margin: 0 auto; /* Centra la sezione */
+    }
+    .footer-content {
+        flex-direction: column; /* Impila il footer */
+        text-align: center;
+        gap: 20px;
+        padding: 0 15px; /* Padding laterale */
+        width: auto;
+        max-width: none;
+    }
+    .footer-left, .footer-center, .footer-right {
+        width: 100%; /* Ogni sezione del footer occupa tutta la larghezza */
+        justify-content: center; /* Centra il contenuto */
+        text-align: center;
+    }
+    .footer-right {
+        gap: 10px; /* Riduci gap */
+    }
+}
+
+/* Tablet verticale / Mobile orizzontale (max-width: 768px) */
+@media (max-width: 768px) {
+    .cart-page-container {
+        padding: 15px;
+        margin: 15px auto;
+        gap: 25px;
+    }
+    .cart-items-section, .cart-summary-section {
+        padding: 20px;
+    }
+    .cart-items-section h2, .cart-summary-section h2 {
+        font-size: 1.5em;
+    }
+    .cart-item {
+        flex-direction: column; /* Impila gli elementi dell'item */
+        align-items: flex-start; /* Allinea a sinistra */
+        gap: 15px;
+    }
+    .item-image {
+        width: 90px;
+    }
+    .item-details h3 {
+        font-size: 1.1em;
+    }
+    .item-details .item-platform {
+        font-size: 0.85em;
+    }
+    .item-price-quantity {
+        width: 100%; /* Occupano tutta la larghezza */
+        flex-direction: row; /* Prezzo e quantità affiancati */
+        justify-content: space-between;
+        align-items: center;
+    }
+    .item-price {
+        font-size: 1.2em;
+    }
+    .quantity-select {
+        padding: 4px 20px 4px 8px;
+        font-size: 0.85em;
+    }
+    .proceed-to-payment-btn {
+        font-size: 1.1em;
+        padding: 12px 15px;
+    }
+    .summary-row {
+        font-size: 1.0em;
+    }
+    .summary-row.total-row {
+        font-size: 1.3em;
+    }
+
+    .payment-progress-bar-container {
+        padding: 8px 10px;
+    }
+    .payment-progress-bar {
+        font-size: 0.85em;
+        gap: 6px;
+    }
+    .payment-progress-bar .step .number {
+        width: 25px;
+        height: 25px;
+        font-size: 0.75em;
+    }
+    .payment-progress-bar .line {
+        width: 30px; /* Accorcia le linee */
+    }
+    .payment-progress-bar .step .icon {
+        font-size: 1em;
+    }
+    .payment-progress-bar .step .small-text {
+        font-size: 0.6em;
+    }
+}
+
+/* Mobile (max-width: 576px) */
+@media (max-width: 576px) {
+    .header-main-nav {
+        padding: 10px;
+        gap: 10px;
+    }
+    .nav-bar {
+        margin-bottom: 10px;
+    }
+    .payment-progress-bar-container {
+        padding: 8px;
+    }
+    .payment-progress-bar {
+        font-size: 0.75em;
+        gap: 4px;
+        flex-wrap: wrap; /* Permette ai passi di andare a capo */
+        justify-content: space-around; /* Distribuisce gli step */
+    }
+    .payment-progress-bar .line {
+        display: none; /* Nasconde le linee su schermi molto piccoli */
+    }
+    .payment-progress-bar .step {
+        flex-direction: column; /* Stack numero/icona e testo */
+        gap: 2px;
+        white-space: normal; /* Permette al testo di andare a capo */
+        flex-basis: 30%; /* Per supportare 2-3 step per riga */
+        margin: 0 5px;
+    }
+    .payment-progress-bar .step .number {
+        width: 20px;
+        height: 20px;
+        font-size: 0.7em;
+    }
+    .payment-progress-bar .step .icon {
+        font-size: 0.8em;
+    }
+    .payment-progress-bar .step .small-text {
+        font-size: 0.55em;
+        line-height: 1.2;
+    }
+
+    .cart-page-container {
+        padding: 10px;
+        margin: 10px auto;
+        gap: 20px;
+    }
+    .cart-items-section, .cart-summary-section {
+        padding: 15px;
+    }
+    .cart-items-section h2, .cart-summary-section h2 {
+        font-size: 1.3em;
+        margin-bottom: 15px;
+    }
+    .cart-item {
+        padding: 15px 0;
+        gap: 10px;
+    }
+    .item-image {
+        width: 70px;
+    }
+    .item-details h3 {
+        font-size: 1.0em;
+    }
+    .item-details .item-platform {
+        font-size: 0.8em;
+    }
+    .item-price {
+        font-size: 1.0em;
+    }
+    .remove-item-btn {
+        font-size: 0.8em;
+    }
+    .quantity-select {
+        padding: 3px 15px 3px 6px;
+        font-size: 0.8em;
+    }
+    .proceed-to-payment-btn {
+        font-size: 1.0em;
+        padding: 10px 12px;
+        margin-top: 15px;
+    }
+    .summary-row {
+        font-size: 0.85em;
+    }
+    .summary-row.total-row {
+        font-size: 1.1em;
+        margin-top: 10px;
+    }
+    .continue-shopping-link {
+        font-size: 0.85em;
+        margin-top: 15px;
+    }
+    .site-footer {
+        padding: 15px 0;
+    }
+    .footer-content {
+        gap: 15px;
+    }
+    .footer-left .stars {
+        font-size: 1.0em;
+    }
+    .footer-center p, .footer-right span {
+        font-size: 0.8em;
+    }
+    .footer-center img {
+        height: 20px;
+    }
+}
+
+/* Mobile molto piccolo (max-width: 360px) */
+@media (max-width: 360px) {
+    .header-main-nav {
+        padding: 8px;
+    }
+    .nav-bar > a img { /* Se il tuo logo è un'immagine */
+        max-width: 100px; /* Riduci la dimensione massima del logo */
+    }
+    .payment-progress-bar {
+        font-size: 0.7em;
+    }
+    .payment-progress-bar .step {
+        flex-basis: 45%; /* Due step per riga */
+    }
+    .cart-page-container {
+        padding: 8px;
+        gap: 15px;
+    }
+    .cart-items-section, .cart-summary-section {
+        padding: 10px;
+    }
+    .cart-items-section h2, .cart-summary-section h2 {
+        font-size: 1.2em;
+    }
+    .cart-item {
+        gap: 8px;
+        padding: 10px 0;
+    }
+    .item-image {
+        width: 60px;
+    }
+    .item-details h3 {
+        font-size: 0.9em;
+    }
+    .item-details .item-platform {
+        font-size: 0.75em;
+    }
+    .item-price {
+        font-size: 0.9em;
+    }
+    .remove-item-btn {
+        font-size: 0.75em;
+    }
+    .quantity-select {
+        padding: 2px 12px 2px 5px;
+        font-size: 0.75em;
+    }
+    .proceed-to-payment-btn {
+        font-size: 0.9em;
+        padding: 8px 10px;
+    }
+    .summary-row {
+        font-size: 0.8em;
+    }
+    .summary-row.total-row {
+        font-size: 1.0em;
+    }
+    .site-footer {
+        padding: 10px 0;
+    }
+    .footer-center p, .footer-right span {
+        font-size: 0.75em;
+    }
+    .footer-center img {
+        height: 18px;
+    }
+}

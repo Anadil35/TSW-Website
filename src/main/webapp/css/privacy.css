@@ -1,0 +1,130 @@
+body {
+    background-color: #121212;
+    margin: 0;
+    padding: 0;
+}
+
+.privacy-content {
+    font-family: 'Arial', sans-serif;
+    color: #f0f0f0;
+    line-height: 1.6;
+    padding-bottom: 0;
+}
+
+.privacy-content .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.privacy-content h1,
+.privacy-content h2,
+.privacy-content h3 {
+    color: #b6b640;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.privacy-content h1 {
+    font-size: 2.8em;
+    margin-bottom: 20px;
+}
+
+.privacy-content h2 {
+    font-size: 2.2em;
+    padding-top: 40px;
+    text-align: left;
+}
+
+.privacy-content h3 {
+    font-size: 1.5em;
+    margin-top: 15px;
+    text-align: left;
+}
+
+.privacy-content p {
+    font-size: 1.1em;
+    margin-bottom: 1em;
+    text-align: justify;
+}
+
+.privacy-content ul {
+    list-style: disc;
+    margin-left: 20px;
+    margin-bottom: 1em;
+    padding-left: 0;
+}
+
+.privacy-content ul li {
+    margin-bottom: 0.5em;
+    font-size: 1.05em;
+}
+
+.privacy-content a {
+    color: #b6b640;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.privacy-content a:hover {
+    color: #e0e060;
+    text-decoration: underline;
+}
+
+.section-dark {
+    background-color: #1a1a1a;
+    padding: 60px 0;
+}
+
+.section-light {
+    background-color: #2a2a2a;
+    padding: 60px 0;
+}
+
+@media (max-width: 992px) {
+    .privacy-content h1 {
+        font-size: 2.4em;
+    }
+    .privacy-content h2 {
+        font-size: 1.8em;
+    }
+    .privacy-content h3 {
+        font-size: 1.3em;
+    }
+}
+
+@media (max-width: 768px) {
+    .privacy-content h1 {
+        font-size: 2em;
+    }
+    .privacy-content h2 {
+        font-size: 1.6em;
+    }
+    .privacy-content h3 {
+        font-size: 1.2em;
+    }
+    .privacy-content p, .privacy-content ul li {
+        font-size: 1em;
+    }
+    .section-dark, .section-light {
+        padding: 40px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .privacy-content h1 {
+        font-size: 1.6em;
+    }
+    .privacy-content h2 {
+        font-size: 1.4em;
+    }
+    .privacy-content h3 {
+        font-size: 1.1em;
+    }
+    .privacy-content p, .privacy-content ul li {
+        font-size: 0.95em;
+    }
+    .privacy-content .container {
+        padding: 0 15px;
+    }
+}

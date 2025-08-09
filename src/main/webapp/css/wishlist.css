@@ -1,0 +1,357 @@
+/* --- global.css (o un file di reset/base) --- */
+/* Questo blocco è ideale per un file CSS che carichi su *tutte* le pagine, prima di header.css */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #121212; /* Sfondo scuro per il sito */
+    color: white; /* Testo bianco di default */
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; /* Font moderni e fallback */
+    line-height: 1.6; /* Migliora la leggibilità del testo */
+    min-height: 100vh; /* Assicura che il body occupi almeno l'altezza della viewport */
+    display: flex; /* Attiva Flexbox per il body */
+    flex-direction: column; /* Impila gli elementi verticalmente (header, main-content, footer) */
+}
+
+/* Un contenitore generico per il contenuto principale della pagina, che si espanderà */
+.main-content-wrapper {
+    flex-grow: 1; /* Permette a questo contenitore di occupare tutto lo spazio disponibile, spingendo il footer in basso */
+    /* Puoi aggiungere qui un padding-top se il tuo header è fisso per tutte le pagine */
+    /* padding-top: 200px; /* Esempio: altezza del tuo header fisso per compensare */
+}
+
+/* Questa classe puoi aggiungerla al tuo div .wishlist-page-content (o al .main-page-content nella pagina del videogioco)
+   se il tuo header è position: fixed. Altrimenti, non è necessaria.
+   Dovrebbe essere sufficiente a risolvere lo spazio bianco tra l'header e il contenuto. */
+.page-content-margin-top {
+    padding-top: 180px; /* Regola questo valore in base all'altezza effettiva del tuo header fisso */
+    /* Puoi anche usare margin-top al posto di padding-top */
+}
+
+
+/* --- wishlist.css (stili specifici della pagina wishlist) --- */
+
+.wishlist-page-content {
+    max-width: 1200px; /* Larghezza massima del contenuto della wishlist */
+    margin: 40px auto; /* Margine superiore/inferiore e centra orizzontalmente */
+    padding: 20px; /* Padding interno per non far toccare il contenuto ai bordi */
+    box-sizing: border-box; /* Include padding e border nella larghezza/altezza */
+    text-align: center; /* Centra il testo principale */
+}
+
+.wishlist-page-content h1 {
+    color: #f2f2f2;
+    margin-bottom: 40px; /* Spazio maggiore sotto il titolo */
+    font-size: 2.5em; /* Dimensione del titolo più grande */
+    text-shadow: 0 0 10px rgba(255,255,255,0.2); /* Leggero effetto luminoso */
+}
+
+.empty-wishlist {
+    text-align: center;
+    color: #ccc;
+    font-size: 1.2em; /* Testo leggermente più grande */
+    padding: 50px 0; /* Padding per dare respiro */
+    background-color: #1e1e1e; /* Sfondo scuro */
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+.wishlist-grid {
+    display: grid;
+    /* Adatta le colonne in base allo spazio disponibile, da 200px a 250px per item */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 250px));
+    justify-content: center; /* Centra gli elementi nella griglia */
+    gap: 30px; /* Spazio tra gli elementi della griglia */
+}
+
+.wishlist-item {
+    background-color: #1e1e1e;
+    border-radius: 12px;
+    overflow: hidden; /* Nasconde ciò che esce dai bordi arrotondati */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+    position: relative;
+    transition: transform 0.3s ease-in-out; /* Transizione più fluida */
+}
+
+.wishlist-item:hover {
+    transform: translateY(-5px); /* Leggero sollevamento all'hover */
+    box-shadow: 0 8px 15px rgba(0,0,0,0.8); /* Ombra più intensa all'hover */
+}
+
+.wishlist-item img {
+    width: 100%;
+    height: 370px; /* Altezza fissa per l'immagine */
+    object-fit: cover; /* Assicura che l'immagine copra l'area mantenendo le proporzioni */
+    border-bottom: 1px solid #333;
+    display: block; /* Rimuove lo spazio extra sotto l'immagine */
+}
+
+/* --- MODIFICHE QUI PER TITOLO E PREZZO AFFIANCATI --- */
+.wishlist-item-details {
+    padding: 15px;
+    display: flex; /* Rendi questo contenitore un Flex container */
+    flex-direction: row; /* Li mette in riga */
+    justify-content: space-between; /* Spinge h3 a sinistra e p a destra */
+    align-items: center; /* Allinea al centro verticalmente */
+    gap: 10px; /* Spazio tra titolo e prezzo */
+    text-align: left; /* Allinea il testo all'interno a sinistra */
+}
+
+.wishlist-item-details h3 {
+    margin: 0;
+    font-size: 1.2rem; /* Titolo leggermente più grande */
+    color: #b6b640; /* Colore per i titoli dei giochi */
+    flex-shrink: 1; /* Permette al titolo di restringersi se lo spazio è poco */
+    min-width: 0; /* Essenziale per flex-shrink con contenuto lungo */
+    white-space: nowrap; /* Mantiene il titolo su una singola riga */
+    overflow: hidden; /* Nasconde il testo che supera la riga */
+    text-overflow: ellipsis; /* Aggiunge "..." al testo nascosto */
+}
+
+.wishlist-item-details p {
+    color: #ccc;
+    margin: 0; /* Azzerato i margini, gestiti dal gap del flexbox genitore */
+    font-size: 1.1rem; /* Dimensione del prezzo leggermente più grande */
+    font-weight: bold;
+    flex-shrink: 0; /* Impedisce al prezzo di restringersi */
+    white-space: nowrap; /* Mantiene il prezzo su una riga */
+}
+/* --- FINE MODIFICHE --- */
+
+.remove-from-wishlist {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #ff3c3c;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 20px; /* Icona più grande */
+    width: 35px; /* Pulsante più grande */
+    height: 35px; /* Pulsante più grande */
+    cursor: pointer;
+    transition: background 0.2s ease-in-out, transform 0.2s ease-in-out; /* Transizione aggiunta */
+    display: flex; /* Centra la X */
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3); /* Ombra per il pulsante */
+}
+
+.remove-from-wishlist:hover {
+    background: #ff1c1c;
+    transform: scale(1.1); /* Leggero zoom all'hover */
+}
+
+/* --- CHAT BUTTON AND CONTAINER (se sono gestiti da wishlist.css) --- */
+/* Assicurati che questi siano consistenti in tutto il tuo sito */
+#chatButton {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 1000; /* Z-index alto per essere sempre visibile */
+    background-color: #6a0dad; /* Colore viola */
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#chatButton:hover {
+    background-color: #5a0c9a;
+    transform: scale(1.05);
+}
+
+#chatContainer {
+    position: fixed;
+    bottom: 90px; /* Spostato leggermente più in alto del bottone */
+    left: 20px;
+    z-index: 1000;
+    width: 320px; /* Larghezza del container */
+    height: 400px; /* Altezza del container */
+    background-color: #2a2a2a; /* Sfondo del container */
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+    display: none; /* Inizialmente nascosto, gestito da JS */
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* --- MEDIA QUERIES RESPONSIVE per wishlist.css --- */
+
+/* Desktop intermedi e schermi più piccoli di 1200px */
+@media (max-width: 1200px) {
+    .wishlist-page-content {
+        margin: 30px auto;
+        padding: 15px;
+    }
+    .wishlist-page-content h1 {
+        font-size: 2.2em;
+        margin-bottom: 30px;
+    }
+    .wishlist-grid {
+        gap: 25px;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 230px)); /* Leggermente più piccoli */
+    }
+    .wishlist-item img {
+        height: 320px; /* Altezza immagine ridotta */
+    }
+    .wishlist-item-details h3 {
+        font-size: 1.1rem;
+    }
+    .wishlist-item-details p {
+        font-size: 1rem;
+    }
+}
+
+/* Tablet (max-width 1024px) */
+@media (max-width: 1024px) {
+    .wishlist-page-content {
+        margin: 25px auto;
+        padding: 10px;
+    }
+    .wishlist-page-content h1 {
+        font-size: 2em;
+        margin-bottom: 25px;
+    }
+    .wishlist-grid {
+        gap: 20px;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 220px)); /* Più flessibili */
+    }
+    .wishlist-item img {
+        height: 280px; /* Ulteriore riduzione altezza immagine */
+    }
+    .wishlist-item-details {
+        padding: 12px;
+        gap: 8px; /* Riduci il gap per schermi più piccoli */
+    }
+    .wishlist-item-details h3 {
+        font-size: 1rem;
+    }
+    .wishlist-item-details p {
+        font-size: 0.95rem;
+    }
+    .remove-from-wishlist {
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+    }
+}
+
+/* Mobile (max-width 768px) */
+@media (max-width: 768px) {
+    .wishlist-page-content {
+        margin: 20px auto;
+        padding: 10px;
+    }
+    .wishlist-page-content h1 {
+        font-size: 1.8em;
+        margin-bottom: 20px;
+    }
+    .empty-wishlist {
+        font-size: 1.1em;
+        padding: 30px 15px;
+    }
+    .wishlist-grid {
+        gap: 15px;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* 1fr per flessibilità */
+    }
+    .wishlist-item img {
+        height: 250px; /* Riduzione per mobile */
+    }
+    .wishlist-item-details {
+        padding: 10px;
+        gap: 5px; /* Riduci ulteriormente il gap */
+        /* Su mobile piccolo potresti volerli ri-impilare se il titolo è troppo lungo e non ci sta con il prezzo */
+        /* flex-direction: column; */
+        /* align-items: center; */
+        /* text-align: center; */
+    }
+    .wishlist-item-details h3 {
+        font-size: 0.95rem;
+        /* white-space: normal; */ /* Permetti al titolo di andare a capo se impili */
+        /* text-overflow: initial; */
+    }
+    .wishlist-item-details p {
+        font-size: 0.9rem;
+    }
+    #chatButton {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+        bottom: 15px;
+        left: 15px;
+    }
+    #chatContainer {
+        width: 280px;
+        height: 350px;
+        bottom: 70px;
+        left: 15px;
+    }
+}
+
+/* Mobile piccolo (max-width 480px) */
+@media (max-width: 480px) {
+    .wishlist-page-content {
+        margin: 15px auto;
+        padding: 8px;
+    }
+    .wishlist-page-content h1 {
+        font-size: 1.6em;
+        margin-bottom: 15px;
+    }
+    .empty-wishlist {
+        font-size: 1em;
+        padding: 20px 10px;
+    }
+    .wishlist-grid {
+        gap: 10px;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); /* Adatta bene */
+    }
+    .wishlist-item img {
+        height: 220px; /* Per schermi molto piccoli */
+    }
+    .wishlist-item-details {
+        padding: 8px;
+        gap: 3px; /* Gap minimo */
+        /* Qui è quasi obbligatorio ri-impilare per non avere testo illeggibile */
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .wishlist-item-details h3 {
+        font-size: 0.9rem;
+        white-space: normal; /* Permetti al titolo di andare a capo */
+        overflow: visible; /* Rimuovi nascondi overflow */
+        text-overflow: clip; /* Rimuovi i puntini */
+    }
+    .wishlist-item-details p {
+        font-size: 0.85rem;
+    }
+    .remove-from-wishlist {
+        width: 28px;
+        height: 28px;
+        font-size: 14px;
+        top: 8px;
+        right: 8px;
+    }
+    #chatButton {
+        width: 45px;
+        height: 45px;
+        font-size: 20px;
+        bottom: 10px;
+        left: 10px;
+    }
+    #chatContainer {
+        width: 250px;
+        height: 300px;
+        bottom: 60px;
+        left: 10px;
+    }
+}

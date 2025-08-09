@@ -1,0 +1,151 @@
+/* --- CAROUSEL --- */
+.carousel-container {
+    width: 100%;
+    margin: 0 auto;
+    overflow: hidden;
+    position: relative;
+    border-radius: 0px 0px 10px 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    height: 0;
+    padding-bottom: 30%;
+    background-color: #1a1a1a;
+}
+
+.carousel-slides {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.carousel-slides img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
+    display: block;
+    pointer-events: none;
+}
+
+.carousel-slides img.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 40px;
+    color: white;
+    /* --- MODIFICA QUI: Sfondo completamente trasparente --- */
+    background-color: transparent; /* Da rgba(0, 0, 0, 0.5) a transparent */
+    padding: 8px 12px;
+    border-radius: 5px; /* Lasciamo un piccolo border-radius se ti piace un po' di arrotondamento, altrimenti metti 0 */
+    cursor: pointer;
+    z-index: 100;
+    user-select: none;
+    transition: background-color 0.3s ease, color 0.3s ease; /* Aggiunto transition anche per color */
+}
+
+.arrow:hover {
+    /* --- MODIFICA QUI: Sfondo trasparente anche al hover, magari solo un leggero cambio colore alla freccia --- */
+    background-color: rgba(255, 255, 255, 0.1); /* Sfondo leggermente visibile al hover per feedback visivo */
+    color: #b6b640; /* Esempio: cambia colore alla freccia al hover */
+}
+
+.arrow.left {
+    left: 20px;
+}
+
+.arrow.right {
+    right: 20px;
+}
+
+/* AGGIORNA QUI: Rendi i selettori dei pallini più specifici */
+.carousel-container .dots {
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    z-index: 10;
+}
+
+.carousel-container .dots span {
+    width: 12px;
+    height: 12px;
+    background-color: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.carousel-container .dots span.active,
+.carousel-container .dots span:hover {
+    background-color: rgba(255, 255, 255, 1);
+}
+
+/* --- MEDIA QUERIES per il carosello --- */
+
+@media (max-width: 1200px) {
+    .arrow {
+        font-size: 35px;
+        padding: 6px 10px;
+        background-color: transparent; /* Assicura trasparenza anche qui */
+        border-radius: 5px;
+    }
+    .arrow:hover { /* Anche per il hover nelle media query */
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #b6b640;
+    }
+    .arrow.left { left: 15px; }
+    .arrow.right { right: 15px; }
+    .carousel-container .dots { bottom: 10px; }
+    .carousel-container .dots span { width: 10px; height: 10px; }
+}
+
+@media (max-width: 768px) {
+    .carousel-container { padding-bottom: 45%; }
+    .arrow {
+        font-size: 30px;
+        padding: 5px 8px;
+        background-color: transparent; /* Assicura trasparenza anche qui */
+        border-radius: 5px;
+    }
+    .arrow:hover { /* Anche per il hover nelle media query */
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #b6b640;
+    }
+    .arrow.left { left: 10px; }
+    .arrow.right { right: 10px; }
+    .carousel-container .dots { bottom: 8px; gap: 8px; }
+    .carousel-container .dots span { width: 8px; height: 8px; }
+}
+
+@media (max-width: 480px) {
+    .carousel-container { padding-bottom: 56.25%; border-radius: 5px; }
+    .arrow {
+        font-size: 25px;
+        padding: 4px 6px;
+        background-color: transparent; /* Assicura trasparenza anche qui */
+        border-radius: 5px;
+    }
+    .arrow:hover { /* Anche per il hover nelle media query */
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #b6b640;
+    }
+    .arrow.left { left: 8px; }
+    .arrow.right { right: 8px; }
+    .carousel-container .dots { bottom: 5px; gap: 6px; }
+    .carousel-container .dots span { width: 6px; height: 6px; }
+}

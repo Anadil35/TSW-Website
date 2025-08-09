@@ -1,0 +1,547 @@
+/* Stili generali per l'area admin */
+body {
+    background-color: #121212; /* Sfondo scuro principale */
+    font-family: 'Arial', sans-serif;
+    color: #f0f0f0; /* Testo chiaro */
+    margin: 0;
+    padding: 0;
+    min-height: 100vh; /* Assicura che il body occupi l'intera altezza della viewport */
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    width: 100%; /* Occupa tutta la larghezza disponibile all'interno del max-width */
+    box-sizing: border-box; /* Include padding nel calcolo della larghezza */
+}
+
+/* Header Admin */
+.admin-header {
+    background-color: #1a1a1a; /* Sfondo leggermente più chiaro del body */
+    padding: 15px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.admin-header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Permette al contenuto di andare a capo su schermi piccoli */
+}
+
+.admin-header .logo {
+    height: 50px; /* Dimensione del logo */
+    margin-right: 20px;
+}
+
+.admin-header h1 {
+    color: #b6b640; /* Colore accento */
+    margin: 0;
+    font-size: 2em;
+    flex-grow: 1; /* Permette al titolo di occupare spazio */
+    text-align: center; /* Centra il titolo nell'header */
+}
+
+.admin-nav {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap; /* Permette ai link di andare a capo */
+    justify-content: center; /* Centra i link su schermi piccoli */
+    margin-top: 10px; /* Spazio sopra la nav su schermi piccoli */
+}
+
+@media (min-width: 768px) { /* Reset margin su schermi più grandi */
+    .admin-nav {
+        margin-top: 0;
+    }
+}
+
+.admin-nav .nav-item {
+    color: #f0f0f0;
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+    font-weight: bold;
+}
+
+.admin-nav .nav-item:hover,
+.admin-nav .nav-item.current-page {
+    background-color: #b6b640; /* Colore accento su hover o pagina corrente */
+    color: #121212; /* Testo scuro su sfondo accento */
+}
+
+.logout-form {
+    margin-left: 20px; /* Spazio tra nav e logout */
+}
+
+.logout-button {
+    background-color: #dc3545; /* Rosso per il logout */
+    color: #fff;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.logout-button:hover {
+    background-color: #c82333;
+}
+
+/* Main Content Admin */
+.admin-main-content {
+    background-color: #2a2a2a; /* Sfondo delle sezioni principali */
+    padding: 40px 0;
+    flex-grow: 1; /* Permette al main content di espandarsi */
+    margin-bottom: 0; /* Rimuove lo spazio extra prima del footer */
+}
+
+.admin-main-content h2 {
+    color: #b6b640; /* Titolo sezione */
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+}
+
+.section-description { /* Stile per le descrizioni delle sezioni */
+    text-align: center;
+    color: #cccccc;
+    margin-bottom: 30px;
+    font-size: 1.1em;
+}
+
+.no-data-message {
+    text-align: center;
+    font-style: italic;
+    color: #ccc;
+    padding: 20px;
+    background-color: #1a1a1a;
+    border-radius: 8px;
+    margin-top: 30px;
+}
+
+/* Table Styles */
+.table-responsive {
+    overflow-x: auto; /* Abilita lo scroll orizzontale su schermi piccoli */
+    margin-top: 20px;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 auto; /* Centra la tabella */
+    background-color: #1a1a1a;
+    border-radius: 8px;
+    overflow: hidden; /* Assicura che i bordi arrotondati funzionino */
+}
+
+.admin-table th, .admin-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #333; /* Separatore leggero */
+}
+
+.admin-table th {
+    background-color: #4B0082; /* Viola scuro per l'header della tabella */
+    color: #fff;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+.admin-table tbody tr {
+    background-color: #1a1a1a;
+    transition: background-color 0.3s ease;
+}
+
+.admin-table tbody tr:nth-child(even) {
+    background-color: #202020; /* Alterna colore per leggibilità */
+}
+
+.admin-table tbody tr:hover {
+    background-color: #333; /* Colore all'hover della riga */
+}
+
+.admin-table td {
+    color: #f0f0f0;
+}
+
+.admin-table td.table-actions {
+    white-space: nowrap; /* Impedisce che i pulsanti vadano a capo */
+    display: flex; /* Per allineare i form uno accanto all'altro con gap */
+    gap: 5px; /* Spazio tra i form dei pulsanti */
+}
+
+.action-form { /* Stile per i form wrapper dei pulsanti */
+    display: inline-block; /* Rende il form un blocco in linea */
+    margin: 0; /* Rimuove margini di default */
+}
+
+.action-button {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: #fff;
+    font-size: 0.9em;
+    transition: background-color 0.3s ease;
+    display: inline-flex; /* Permette all'icona di allinearsi con il testo */
+    align-items: center;
+    gap: 5px;
+    cursor: pointer; /* Indica che è cliccabile */
+    border: none; /* Rimuove il bordo del bottone */
+}
+
+.edit-button {
+    background-color: #007bff; /* Blu per modifica */
+}
+
+.edit-button:hover {
+    background-color: #0056b3;
+}
+
+.delete-button {
+    background-color: #dc3545; /* Rosso per elimina */
+}
+
+.delete-button:hover {
+    background-color: #c82333;
+}
+
+/* Stili specifici per la tabella videogiochi */
+.admin-table .game-thumbnail { /* Stile per l'immagine di copertina nella tabella */
+    width: 60px; /* Larghezza fissa per le thumbnail */
+    height: auto;
+    border-radius: 4px;
+    vertical-align: middle; /* Allinea l'immagine al centro della cella */
+}
+
+.admin-table .description-cell { /* Stile per la cella della descrizione */
+    max-width: 250px; /* Limita la larghezza per evitare colonne troppo larghe */
+    white-space: normal; /* Permette al testo di andare a capo */
+    word-wrap: break-word; /* Forza il testo a capo se la parola è troppo lunga */
+    font-size: 0.9em;
+    line-height: 1.4;
+}
+
+/* Stili per i Form (generici per tutti i form admin) */
+.section-divider {
+    border: 0;
+    height: 1px;
+    background-color: #444; /* Colore per il divisore */
+    margin: 40px auto;
+    width: 80%;
+}
+
+.form-section {
+    background-color: #1a1a1a; /* Sfondo leggermente più scuro per la sezione form */
+    padding: 30px;
+    border-radius: 8px;
+    margin-top: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Spazio tra i gruppi di form */
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-form label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #f0f0f0;
+}
+
+.admin-form input[type="text"],
+.admin-form input[type="email"],
+.admin-form input[type="password"],
+.admin-form input[type="number"],
+.admin-form textarea {
+    padding: 10px;
+    border: 1px solid #444;
+    border-radius: 5px;
+    background-color: #333;
+    color: #f0f0f0;
+    font-size: 1em;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-form textarea {
+    resize: vertical; /* Permette solo il ridimensionamento verticale */
+    min-height: 80px; /* Altezza minima per le textarea */
+}
+
+/* Stile per l'input di tipo file (personalizzato per look scuro) */
+.admin-form input[type="file"] {
+    background-color: #333;
+    color: #f0f0f0;
+    padding: 10px;
+    border: 1px solid #444;
+    border-radius: 5px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-form input[type="file"]::-webkit-file-upload-button { /* Per Chrome/Safari */
+    background-color: #4B0082; /* Colore accento sul bottone del file input */
+    color: #fff;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 3px;
+    margin-right: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.admin-form input[type="file"]::-webkit-file-upload-button:hover {
+    background-color: #6a0dad;
+}
+
+.admin-form input[type="file"]::file-selector-button { /* Standard */
+    background-color: #4B0082;
+    color: #fff;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 3px;
+    margin-right: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.admin-form input[type="file"]::file-selector-button:hover {
+    background-color: #6a0dad;
+}
+
+.admin-form input[type="text"]:focus,
+.admin-form input[type="email"]:focus,
+.admin-form input[type="password"]:focus,
+.admin-form input[type="number"]:focus,
+.admin-form textarea:focus,
+.admin-form input[type="file"]:focus {
+    border-color: #b6b640; /* Colore accento al focus */
+    box-shadow: 0 0 0 2px rgba(182, 182, 64, 0.3);
+    outline: none; /* Rimuove il focus outline di default del browser */
+}
+
+.btn.submit-btn { /* Stile per il bottone di submit del form */
+    background-color: #28a745; /* Verde per l'aggiunta */
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.btn.submit-btn:hover {
+    background-color: #218838;
+}
+
+/* Stili specifici per la Dashboard */
+.welcome-dashboard {
+    text-align: center;
+}
+
+.welcome-dashboard h2 {
+    font-size: 3em; /* Rendi il titolo più grande per la dashboard */
+    margin-bottom: 20px;
+}
+
+.welcome-dashboard p {
+    font-size: 1.2em;
+    color: #ccc;
+    margin-bottom: 50px;
+}
+
+.dashboard-links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* 3 colonne su desktop, si adattano */
+    gap: 30px; /* Spazio tra le card */
+    max-width: 1000px; /* Limita la larghezza massima della griglia */
+    margin: 0 auto; /* Centra la griglia */
+    padding: 0 10px; /* Piccolo padding sui lati */
+}
+
+.dashboard-card {
+    background-color: #1a1a1a; /* Sfondo scuro per le card */
+    border-radius: 10px;
+    padding: 25px;
+    text-align: center;
+    text-decoration: none; /* Rimuove sottolineatura dai link */
+    color: #f0f0f0; /* Testo chiaro */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    display: flex; /* Per centrare contenuto */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px; /* Altezza minima per uniformità */
+}
+
+.dashboard-card:hover {
+    transform: translateY(-8px); /* Effetto "alza" all'hover */
+    background-color: #252525; /* Leggermente più chiaro all'hover */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+}
+
+.dashboard-icon {
+    font-size: 3.5em; /* Dimensione delle icone */
+    color: #b6b640; /* Colore accento */
+    margin-bottom: 15px;
+}
+
+.dashboard-card h3 {
+    font-size: 1.6em;
+    margin-bottom: 10px;
+    color: #b6b640; /* Titolo in colore accento */
+}
+
+.dashboard-card p {
+    font-size: 0.95em;
+    color: #ccc;
+}
+
+/* Media Queries per la responsività */
+@media (max-width: 992px) {
+    .admin-header h1 {
+        font-size: 1.8em;
+    }
+    .admin-nav {
+        justify-content: center;
+        width: 100%; /* Occupa tutta la larghezza */
+        margin-top: 15px;
+    }
+    .logout-form {
+        margin-left: 0;
+        margin-top: 10px; /* Sposta il logout sotto la nav su schermi piccoli */
+        width: 100%;
+        text-align: center;
+    }
+    .logout-button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .dashboard-links-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Riduci la larghezza minima su tablet */
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    .admin-header .logo {
+        margin-bottom: 15px;
+        margin-right: 0;
+    }
+    .admin-header h1 {
+        margin-bottom: 15px;
+    }
+    .admin-nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .admin-nav .nav-item {
+        width: 100%;
+        text-align: center;
+    }
+    .admin-main-content h2 {
+        font-size: 2em;
+    }
+    .admin-table th, .admin-table td {
+        padding: 10px;
+        font-size: 0.85em;
+    }
+    .admin-table td.table-actions {
+        flex-direction: column; /* Impila i pulsanti su schermi molto piccoli */
+        align-items: flex-start;
+    }
+    .action-button {
+        width: 100%; /* I pulsanti riempiono la larghezza disponibile */
+        justify-content: center;
+    }
+    .admin-form input, .admin-form button, .admin-form textarea {
+        width: 100%;
+    }
+
+    .welcome-dashboard h2 {
+        font-size: 2.5em;
+    }
+    .welcome-dashboard p {
+        font-size: 1.1em;
+        margin-bottom: 30px;
+    }
+    .dashboard-links-grid {
+        grid-template-columns: 1fr; /* Una sola colonna su mobile */
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+    .admin-main-content h2 {
+        font-size: 1.8em;
+    }
+    .action-button {
+        padding: 5px 10px;
+        font-size: 0.8em;
+        margin-right: 3px;
+    }
+    .admin-form input, .admin-form button, .admin-form textarea {
+        padding: 8px;
+        font-size: 0.9em;
+    }
+    .btn.submit-btn {
+        padding: 10px 15px;
+        font-size: 1em;
+    }
+    .welcome-dashboard h2 {
+        font-size: 2em;
+    }
+    .welcome-dashboard p {
+        font-size: 1em;
+    }
+    .dashboard-card {
+        padding: 20px;
+        min-height: 160px;
+    }
+    .dashboard-icon {
+        font-size: 3em;
+    }
+    .dashboard-card h3 {
+        font-size: 1.4em;
+    }
+}

@@ -1,0 +1,354 @@
+/* --- global.css (Questo blocco andrebbe in un file globale, caricato prima di tutti gli altri CSS) --- */
+body, html {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Cruciale per un layout responsivo corretto */
+    /* Queste regole per body dovrebbero essere qui e non ripetute altrove */
+    background-color: white; /* Sfondo scuro per il sito - questo rimane il colore principale del body */
+    color: white; /* Testo bianco di default */
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; /* Font moderni e fallback */
+    line-height: 1.6; /* Migliora la leggibilità del testo */
+    min-height: 100vh; /* Assicura che il body occupi almeno l'altezza della viewport */
+    display: flex; /* Attiva Flexbox per il body */
+    flex-direction: column; /* Impila gli elementi verticalmente (header, main-content, footer) */
+}
+
+/* Un contenitore generico per il contenuto principale della pagina, che si espanderà */
+/* Applica questa classe a un div che avvolge tutto il contenuto della tua JSP, subito dopo l'header. */
+.main-content-wrapper {
+    flex-grow: 1; /* Permette a questo contenitore di occupare tutto lo spazio disponibile, spingendo il footer in basso */
+    /* Se il tuo header è position: fixed, aggiungi qui un padding-top per compensare la sua altezza. */
+    /* Esempio: padding-top: 180px;  */
+}
+
+
+/* --- CSS specifici per la pagina del catalogo (es. catalogo.css) --- */
+
+/* Stili per le barre in alto della pagina (sezione header-bar e nav-bar) */
+/* Normalmento, non dovresti averle qui, a meno che tu non voglia azzerare margini/padding
+   per il layout specifico del catalogo che segue immediatamente l'header. */
+.header-bar {
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.nav-bar {
+    margin-bottom: 0;
+}
+
+/* Stili per la sezione "CATALOGO" del banner (il titolo con la linea) */
+.catalogo-header-wrapper {
+    width: 100%;
+    background-color: white; /* RIPRISTINATO: Sfondo bianco come richiesto */
+    padding: 20px; /* Aggiustato il padding per uniformità */
+    box-sizing: border-box;
+    margin-bottom: 30px; /* Spazio sotto il titolo del catalogo */
+    margin-top: 0; /* Assicura che non ci sia margine superiore indesiderato */
+}
+
+.catalogo-header-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    max-width: 1200px; /* Allinea con la larghezza massima della griglia */
+    margin: 0 auto; /* Centra il contenuto del catalogo header */
+}
+
+.catalogo-image {
+    min-width: 0;
+    height: 0;
+    overflow: hidden; /* Se è un'immagine nascosta, va bene così */
+}
+
+.bottom-section { /* Questo è il titolo "CATALOGO" */
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #000; /* RIPRISTINATO: Testo nero come richiesto */
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-grow: 1;
+    margin: 0;
+}
+
+.bottom-section .line {
+    border-bottom: 2px solid #000; /* RIPRISTINATO: Linea nera come richiesto */
+    flex-grow: 1; /* Permette alla linea di riempire lo spazio */
+    height: 2px;
+    margin: 0;
+    /* RIDOTTO: Larghezza massima della linea per farla più piccina */
+    max-width: 800px; /* RIDOTTO: Linea più corta */
+}
+
+
+/* --- STILI PER LA SEZIONE PRINCIPALE DEL CATALOGO (la griglia delle card) --- */
+.catalogo-sezione {
+    padding: 0 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.catalogo-gallery {
+    display: grid;
+    /* RIDOTTO: minmax per card un po' più piccole.
+       Da 220px a 1fr (invece di 250px) permetterà più colonne o card leggermente più strette. */
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 30px;
+    justify-content: center;
+    align-items: stretch;
+    padding-top: 0;
+    margin-bottom: 40px;
+}
+
+.gioco-card {
+    background-color: #fff; /* RIPRISTINATO: Sfondo bianco per le card */
+    border: 1px solid #ddd; /* Bordo più chiaro */
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Ombra più chiara */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #000; /* RIPRISTINATO: Testo di default nero all'interno della card */
+}
+
+.gioco-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* Ombra più chiara all'hover */
+}
+
+.gioco-card img {
+    max-width: 100%;
+    /* RIDOTTO: Altezza fissa per le immagini, ora più contenuta */
+    height: 280px; /* Altezza originale era 300px, ora più piccola */
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.gioco-card h3 {
+    font-size: 1.5em;
+    color: #000; /* RIPRISTINATO: Titolo nero */
+    margin-top: 0;
+    margin-bottom: 10px;
+    min-height: 2.5em;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.gioco-card p {
+    font-size: 1.1em;
+    color: #555; /* RIPRISTINATO: Colore testo normale */
+    margin-bottom: 8px;
+}
+
+.gioco-card .prezzo {
+    font-weight: bold;
+    color: #B22222; /* RIPRISTINATO: Colore prezzo originale */
+    font-size: 1.25em;
+    margin-bottom: 15px;
+}
+
+.gioco-card a {
+    display: inline-block;
+    background-color: #28a745; /* RIPRISTINATO: Colore bottone originale */
+    color: white;
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: auto;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.gioco-card a:hover {
+    background-color: #218838; /* RIPRISTINATO: Colore hover bottone originale */
+    transform: scale(1.05);
+}
+
+/* --- NUOVI STILI PER L'IMMAGINE "TORNA ALLA HOME" --- */
+.back-home-image-container {
+    text-align: center;
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+.back-home-img-btn {
+    width: 180px;
+    height: auto;
+    cursor: pointer;
+    transition: transform 0.3s ease-in-out;
+    border: none;
+    vertical-align: middle;
+    display: block;
+    margin: 0 auto;
+}
+
+.back-home-img-btn:hover {
+    transform: scale(1.15);
+}
+
+
+/* --- MEDIA QUERIES AGGIORNATE --- */
+
+/* Desktop intermedi (tipico range 993px - 1200px) */
+@media (max-width: 1200px) {
+    .catalogo-gallery {
+        /* RIDOTTO: Card leggermente più piccole */
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 25px;
+    }
+    .gioco-card img {
+        /* RIDOTTO: Altezza immagine leggermente ridotta */
+        height: 250px;
+    }
+}
+
+/* Tablet (tipico range 769px - 992px) */
+@media (max-width: 992px) {
+    .catalogo-sezione {
+        padding: 0 15px;
+    }
+    .catalogo-header-wrapper {
+        padding: 15px;
+        margin-bottom: 25px;
+    }
+    .bottom-section {
+        font-size: 2.2em;
+    }
+    .bottom-section .line {
+        max-width: 150px; /* RIDOTTO: Linea più corta su tablet */
+    }
+    .catalogo-gallery {
+        /* RIDOTTO: Ancora più piccole, per adattarsi meglio */
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 20px;
+    }
+    .gioco-card img {
+        /* RIDOTTO: Altezza immagine più piccola */
+        height: 220px;
+    }
+    .gioco-card h3 {
+        font-size: 1.3em;
+    }
+    .gioco-card p {
+        font-size: 1em;
+    }
+    .gioco-card .prezzo {
+        font-size: 1.15em;
+    }
+    .gioco-card a {
+        padding: 9px 14px;
+        font-size: 0.95em;
+    }
+    .back-home-img-btn {
+        width: 150px;
+        margin-top: 40px;
+        margin-bottom: 40px;
+    }
+}
+
+/* Mobile orizzontale / Tablet verticale (tipico range 577px - 768px) */
+@media (max-width: 768px) {
+    .catalogo-sezione {
+        padding: 0 10px;
+    }
+    .catalogo-header-wrapper {
+        padding: 10px;
+        margin-bottom: 20px;
+    }
+    .bottom-section {
+        font-size: 2em;
+        gap: 10px;
+    }
+    .bottom-section .line {
+        max-width: 100px; /* RIDOTTO: Linea più corta su mobile */
+    }
+    .catalogo-gallery {
+        /* RIDOTTO: Card più strette, per adattarsi a 2 colonne o meno */
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 15px;
+    }
+    .gioco-card {
+        padding: 12px;
+    }
+    .gioco-card img {
+        /* RIDOTTO: Altezza immagine più piccola */
+        height: 180px;
+    }
+    .gioco-card h3 {
+        font-size: 1.15em;
+        min-height: 2.2em;
+    }
+    .gioco-card p {
+        font-size: 0.9em;
+    }
+    .gioco-card .prezzo {
+        font-size: 1.1em;
+    }
+    .gioco-card a {
+        padding: 8px 12px;
+        font-size: 0.85em;
+    }
+    .back-home-img-btn {
+        width: 120px;
+        margin-top: 30px;
+        margin-bottom: 30px;
+    }
+}
+
+/* Mobile verticale (tipico range 320px - 576px) */
+@media (max-width: 576px) {
+    .catalogo-sezione {
+        padding: 0 8px;
+    }
+    .catalogo-header-wrapper {
+        padding: 8px;
+        margin-bottom: 15px;
+    }
+    .bottom-section {
+        font-size: 1.6em;
+        gap: 8px;
+    }
+    .bottom-section .line {
+        max-width: 70px; /* RIDOTTO: Linea molto corta su mobile piccolo */
+    }
+    .catalogo-gallery {
+        /* RIDOTTO: Card ancora più piccole, per adattarsi bene a 1 o 2 colonne */
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 10px;
+    }
+    .gioco-card {
+        padding: 10px;
+    }
+    .gioco-card img {
+        /* RIDOTTO: Altezza immagine molto piccola */
+        height: 150px;
+    }
+    .gioco-card h3 {
+        font-size: 1.0em;
+        min-height: 2em;
+        margin-bottom: 8px;
+    }
+    .gioco-card p {
+        font-size: 0.85em;
+        margin-bottom: 6px;
+    }
+    .gioco-card .prezzo {
+        font-size: 1.0em;
+        margin-bottom: 10px;
+    }
+    .gioco-card a {
+        padding: 7px 10px;
+        font-size: 0.8em;
+    }
+    .back-home-img-btn {
+        width: 90px;
+        margin-top: 25px;
+        margin-bottom: 25px;
+    }
+}
